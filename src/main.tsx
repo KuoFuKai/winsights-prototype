@@ -18,7 +18,7 @@ function Button({ to, children, secondary = false, state }: { to?: string; child
 }
 
 function Brand({ inverse = false }: { inverse?: boolean }) {
-  return <Link to="/" className={inverse ? 'brand brand-inverse' : 'brand'}><span className="brand-mark" aria-hidden="true">✳</span>Winsights</Link>
+  return <Link to="/" className={inverse ? 'brand brand-inverse' : 'brand'}><img className="brand-mark" src={`${import.meta.env.BASE_URL}brand/${inverse ? 'mark-dark' : 'mark'}.svg`} alt="" width="34" height="34" />Winsights</Link>
 }
 
 function Header() {
@@ -40,7 +40,7 @@ function Header() {
 
 function Footer() {
   return <footer><div className="wrap footer-grid">
-    <div><Brand inverse /><p>Unofficial educational design prototype created for Cornell Tech HCI & Design. Not affiliated with or operated by Winsights.</p><p>Wordmark and starburst are proposed.</p></div>
+    <div><Brand inverse /><p>Unofficial educational design prototype created for Cornell Tech HCI & Design. Not affiliated with or operated by Winsights.</p><p>Connection Mark and wordmark are proposed.</p></div>
     <nav aria-label="Footer navigation">{navigation.map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}</nav>
   </div></footer>
 }
@@ -277,6 +277,10 @@ function Contact() {
 const palette = [
   ['Action orange', '--action', '#C2410C', 'Action surfaces and links'],
   ['Brand orange', '--brand', '#EE6914', 'Decorative accent'],
+  ['Soft sage', '--sage', '#DCE9DF', 'Community surfaces'],
+  ['Soft blue', '--blue', '#DCEAF3', 'Research surfaces'],
+  ['Warm yellow', '--yellow', '#F7E5B7', 'Founder story'],
+  ['Deep teal', '--teal', '#285E61', 'Trust and data journey'],
   ['Cream', '--cream', '#FFF6EB', 'Warm backgrounds'],
   ['White', '--white', '#FFFFFF', 'Page and inverse text'],
   ['Ink', '--ink', '#1F2937', 'Headings and dark surfaces'],
@@ -290,8 +294,8 @@ function StyleGuide() {
     <Hero label="Internal reference" title="Winsights style guide">Visual patterns from the working website. Use these components to keep the family-first experience consistent.</Hero>
     <section className="wrap guide-section" id="guide-brand">
       <p className="eyebrow">Identity and color</p><h2>Brand foundations</h2>
-      <div className="logo-samples"><div><Brand /></div><div className="logo-dark"><Brand inverse /></div></div>
-      <p>The starburst and wordmark are proposed prototype branding. Use the paired mark on light or ink surfaces and allow at least 16px of clear space.</p>
+      <div className="logo-samples"><div><Brand /></div><div className="logo-dark"><Brand inverse /></div><div className="guide-icon"><img src={`${import.meta.env.BASE_URL}brand/mark.svg`} width="48" height="48" alt="Connection Mark, icon-only variant" /></div></div>
+      <p>The proposed Connection Mark uses two overlapping open forms and a shared center. Use the light and inverse lockups on their intended backgrounds. The icon can stand alone in compact contexts. Use deep ink on light tints and white on deep teal.</p>
       <ul className="swatches">{palette.map(([name, token, hex, use]) => <li key={token}><span style={{ background: `var(${token})` }} /><strong>{name}</strong><code>{hex}</code><small>{use}</small></li>)}</ul>
     </section>
     <section className="wrap guide-section" id="guide-type">
@@ -300,7 +304,7 @@ function StyleGuide() {
         <div><small>Display · 44–80px</small><div className="hero guide-display"><p>Where social meets science.</p></div></div>
         <div><small>Section heading · 32–56px</small><h2>Life between clinic visits</h2></div>
         <div><small>Subheading · 21px</small><h3>Your choices stay yours</h3></div>
-        <div><small>Body · 16px / 1.65</small><p>Research is optional. Each study has separate consent.</p></div>
+        <div><small>Body · 18px desktop, 16px mobile / 1.65</small><p>Research is optional. Each study has separate consent.</p></div>
       </div>
       <div className="spacing-samples" aria-label="Spacing examples">{[8, 16, 24, 32, 48, 64].map(size => <span key={size}><i style={{ width: size }} />{size}px</span>)}</div>
       <p>Build layouts on an 8px grid. Use 16px corners on image and editorial surfaces and 8px corners on buttons.</p>
@@ -361,7 +365,7 @@ function App() {
   return <>
     <a className="skip" href="#main" onClick={() => main.current?.focus()}>Skip to content</a>
     <Header />
-    <main id="main" ref={main} tabIndex={-1}>
+    <main id="main" data-route={pathname} ref={main} tabIndex={-1}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/style-guide" element={<StyleGuide />} />

@@ -206,3 +206,44 @@ summary:focus-visible { outline-offset: -3px; }
   .founder-layout { grid-template-columns: 1fr; }
 }
 
+
+/* Peer critique refinement */
+:root { --sage: #dce9df; --blue: #dceaf3; --yellow: #f7e5b7; --teal: #285e61; }
+body { font-size: 18px; }
+.brand-mark { width: 34px; height: 34px; flex: none; }
+.brand { white-space: nowrap; }
+.nav > a:not(.button), .nav .button, .button, .footer-grid nav a { font-size: 16px; }
+.nav { gap: clamp(12px, 1.25vw, 20px); }
+.eyebrow, .hero-note, .journey-note, footer p, .photo figcaption.photo-credit { font-size: 14px; }
+.photo[data-illustrative] { padding-bottom: 34px; }
+.photo[data-illustrative] img { height: calc(100% - 34px); }
+.photo figcaption.photo-credit { height: 34px; }
+.compact, .faq p { max-width: 66ch; }
+h3 { font-size: 22px; }
+[data-route="/community"] .hero, .cta { background: var(--sage); }
+[data-route="/research"] .hero, [data-route="/researchers"] .hero,
+[data-route="/research"] .tint { background: var(--blue); }
+.founder-story { background: var(--yellow); }
+[data-route="/privacy"] .hero, .data-journey { background: var(--teal); color: var(--white); }
+[data-route="/privacy"] .hero p, .data-journey p { color: var(--white); }
+.contact-card { background: var(--sage); }
+summary:hover { background: var(--blue); }
+.data-journey .timeline li { border-top-color: #aac9c9; }
+.logo-samples > .guide-icon { min-width: 0; }
+@media(max-width: 1180px) {
+  .menu { display: inline-block; }
+  .nav { display: none; position: absolute; top: 100%; inset-inline: 0; background: white; padding: 16px var(--gutter); border-bottom: 1px solid var(--border); }
+  .nav.open { display: grid; max-height: calc(100dvh - 80px); overflow-y: auto; }
+  .nav.open .button { justify-self: start; }
+  .nav .sign-in { margin-left: 0; }
+}
+@media(max-width: 700px) { body { font-size: 16px; } }
+[data-route="/community"] .hero .eyebrow,
+[data-route="/research"] .hero .eyebrow,
+[data-route="/researchers"] .hero .eyebrow,
+[data-route="/research"] .tint .eyebrow,
+[data-route="/research"] .tint .timeline li::before,
+.founder-story .eyebrow, .founder-story .text-link,
+.cta .eyebrow, .contact-card .text-link { color: var(--ink); }
+.data-journey .eyebrow, .data-journey .timeline li::before { color: var(--white); }
+[data-route="/research"] .hero .button.secondary { color: #822d0c; }
