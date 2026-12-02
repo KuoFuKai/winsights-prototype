@@ -14,4 +14,5 @@ Run npm ci, then npm run dev. To check production locally, run npm run build, np
 
 In the repository’s Settings → Pages, choose GitHub Actions as the source. Pushes to main and manual runs of Deploy GitHub Pages build and publish the static site. The Pages build uses /winsights-prototype/ with hash routes, so shared links such as /winsights-prototype/#/research work on refresh.
 
-The live URL will be added after deployment is verified.
+[Live prototype](https://kuofukai.github.io/winsights-prototype/)
+
